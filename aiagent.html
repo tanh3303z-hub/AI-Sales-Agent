@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tan Vien Tech Valley Virtual Consulting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-green: #10b981;
+            --brand-green-bright: #34d399;
+            --brand-blue: #1d4ed8;
+            --brand-deep: #020617;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--brand-deep);
+            color: #f8fafc;
+            overflow: hidden;
+        }
+
+        .font-tech {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(7, 20, 44, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(52, 211, 153, 0.18);
+        }
+
+        /* ===== Futuristic room: perspective grid floor ===== */
+        .grid-floor {
+            position: absolute;
+            left: 50%;
+            bottom: -12%;
+            width: 220vw;
+            height: 62vh;
+            transform: translateX(-50%) perspective(600px) rotateX(62deg);
+            transform-origin: bottom center;
+            background-image:
+                linear-gradient(rgba(16, 185, 129, 0.22) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16, 185, 129, 0.22) 1px, transparent 1px);
+            background-size: 56px 56px;
+            animation: grid-scroll 3.5s linear infinite;
+            mask-image: linear-gradient(to top, rgba(0,0,0,0.85), transparent 85%);
+            -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85), transparent 85%);
+        }
+
+        @keyframes grid-scroll {
+            from { background-position: 0 0; }
+            to { background-position: 0 56px; }
+        }
+
+        /* ===== Scanline overlay ===== */
+        .scanlines::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 3px,
+                rgba(16, 185, 129, 0.025) 3px,
+                rgba(16, 185, 129, 0.025) 4px
+            );
+        }
+
+        /* ===== Floating particles ===== */
+        .particle {
+            position: absolute;
+            bottom: -10px;
+            border-radius: 9999px;
+            background: var(--brand-green-bright);
+            opacity: 0;
+            animation: particle-rise linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes particle-rise {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.2; }
+            100% { transform: translateY(-105vh) translateX(30px); opacity: 0; }
+        }
+
+        /* ===== Avatar hologram rings ===== */
+        .holo-ring {
+            position: absolute;
+            border-radius: 9999px;
+            border: 1px dashed rgba(52, 211, 153, 0.55);
+            animation: spin-slow 14s linear infinite;
+        }
+        .holo-ring.reverse {
+            border-style: solid;
+            border-color: rgba(59, 130, 246, 0.35);
+            animation: spin-slow 20s linear infinite reverse;
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .avatar-pulse {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+            70% { transform: scale(1); box-shadow: 0 0 0 24px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* Hologram flicker + glow on the avatar image */
+        .avatar-img {
+            filter: drop-shadow(0 0 22px rgba(52, 211, 153, 0.55)) drop-shadow(0 0 60px rgba(29, 78, 216, 0.35));
+            animation: holo-flicker 5s ease-in-out infinite;
+        }
+
+        @keyframes holo-flicker {
+            0%, 100% { opacity: 1; }
+            92% { opacity: 1; }
+            93% { opacity: 0.82; }
+            94% { opacity: 1; }
+            97% { opacity: 0.9; }
+            98% { opacity: 1; }
+        }
+
+        .speaking .avatar-img {
+            filter: drop-shadow(0 0 32px rgba(52, 211, 153, 0.9)) drop-shadow(0 0 80px rgba(16, 185, 129, 0.5));
+        }
+
+        /* Holographic projection beam under avatar */
+        .holo-base {
+            background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.5), rgba(29, 78, 216, 0.15) 60%, transparent 75%);
+            animation: base-glow 2.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes base-glow {
+            from { opacity: 0.5; transform: translateX(-50%) scaleX(0.92); }
+            to { opacity: 1; transform: translateX(-50%) scaleX(1.05); }
+        }
+
+        /* ===== HUD corner brackets ===== */
+        .hud-corners::before, .hud-corners::after {
+            content: '';
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            pointer-events: none;
+        }
+        .hud-corners::before {
+            top: 10px; left: 10px;
+            border-top: 2px solid var(--brand-green-bright);
+            border-left: 2px solid var(--brand-green-bright);
+        }
+        .hud-corners::after {
+            bottom: 10px; right: 10px;
+            border-bottom: 2px solid var(--brand-green-bright);
+            border-right: 2px solid var(--brand-green-bright);
+        }
+
+        /* ===== Floating elements ===== */
+        .float-slow { animation: float 6s ease-in-out infinite; }
+        .float-fast { animation: float 4s ease-in-out infinite; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* ===== Screen transitions ===== */
+        .screen-transition {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+
+        .hidden-screen {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+            transform: scale(0.95);
+        }
+
+        .active-screen {
+            opacity: 1;
+            pointer-events: auto;
+            position: relative;
+            transform: scale(1);
+        }
+
+        /* ===== Info panel big icon pop ===== */
+        .icon-pop {
+            animation: icon-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes icon-pop {
+            0% { transform: scale(0.3); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ===== Custom scrollbar ===== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(7, 20, 44, 0.5); }
+        ::-webkit-scrollbar-thumb { background: var(--brand-green); border-radius: 10px; }
+    </style>
+</head>
+<body class="h-screen w-screen relative bg-[#020617] text-slate-100 flex flex-col items-center justify-center scanlines">
+
+    <!-- ===== Futuristic Room Background ===== -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <!-- Ambient glows: dark blue + green branding -->
+        <div class="absolute top-[-15%] left-[-10%] w-[45%] h-[45%] bg-blue-800/25 rounded-full blur-[110px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-emerald-600/20 rounded-full blur-[120px]"></div>
+        <div class="absolute top-[30%] right-[20%] w-[25%] h-[25%] bg-emerald-500/10 rounded-full blur-[90px]"></div>
+        <!-- Perspective grid floor -->
+        <div class="grid-floor"></div>
+        <!-- Floating particles (injected by JS) -->
+        <div id="particles" class="absolute inset-0"></div>
+    </div>
+
+    <!-- ===== Screen 1: Welcome / Call Initiation ===== -->
+    <div id="welcome-screen" class="screen-transition active-screen w-full h-full flex flex-col items-center justify-center p-6 z-10">
+        <div class="glass-panel hud-corners rounded-3xl p-10 max-w-2xl w-full text-center shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 via-emerald-500 to-blue-700"></div>
+
+            <h1 class="font-tech text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-emerald-300 via-emerald-400 to-blue-500 tracking-wide">
+                Tan Vien Tech Valley
+            </h1>
+            <h2 class="text-xl md:text-2xl text-slate-300 mb-8 font-light tracking-[0.25em] uppercase">
+                Virtual Investment Consulting Center
+            </h2>
+
+            <!-- Agent Avatar Preview: Labubu hologram -->
+            <div class="relative w-64 h-64 mx-auto mb-8">
+                <div class="holo-ring inset-[-8px]"></div>
+                <div class="holo-ring reverse inset-[6px]"></div>
+                <div class="absolute inset-0 rounded-full border-2 border-emerald-500/50 avatar-pulse"></div>
+                <div class="absolute inset-3 rounded-full bg-gradient-to-b from-blue-950/80 to-emerald-950/60 overflow-hidden border-2 border-emerald-400/70 flex items-center justify-center">
+                    <img src="images/labubu.png" alt="Lina - AI Consultant" class="avatar-img max-h-[82%] w-auto float-slow object-contain">
+                </div>
+            </div>
+
+            <p class="text-slate-400 mb-10 text-lg">
+                Connect with <strong class="text-emerald-400">Lina</strong>, our AI Consultant, for comprehensive insights on infrastructure, ecosystems, and FDI opportunities.
+            </p>
+
+            <button onclick="startCall()" class="group relative px-8 py-4 bg-gradient-to-r from-blue-800 to-emerald-600 rounded-full font-bold text-xl hover:shadow-[0_0_35px_rgba(16,185,129,0.55)] transition-all duration-300 flex items-center justify-center mx-auto overflow-hidden">
+                <span class="absolute inset-0 w-full h-full bg-white/20 group-hover:scale-105 transition-transform duration-300 ease-out origin-center rounded-full opacity-0 group-hover:opacity-100"></span>
+                <i class="fas fa-video mr-3"></i>
+                Start Virtual Consultation
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== Screen 2: Active Consulting Room ===== -->
+    <div id="consulting-room" class="screen-transition hidden-screen w-full h-full flex flex-col z-10 p-4 md:p-8 gap-4 max-w-7xl mx-auto">
+
+        <!-- Header -->
+        <header class="glass-panel rounded-2xl p-4 flex justify-between items-center shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl">
+                    <i class="fas fa-mountain"></i>
+                </div>
+                <div>
+                    <h1 class="font-tech font-bold text-lg leading-tight tracking-wide">Tan Vien Virtual Hub</h1>
+                    <span class="text-xs text-emerald-400 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Secure Connection
+                    </span>
+                </div>
+            </div>
+            <button onclick="endCall()" class="px-4 py-2 bg-red-500/20 text-red-400 rounded-lg hover:bg-red-500/40 transition-colors flex items-center gap-2">
+                <i class="fas fa-phone-slash"></i> <span class="hidden md:inline">End Call</span>
+            </button>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="flex flex-col lg:flex-row gap-4 flex-1 min-h-0">
+
+            <!-- Left Panel: AI Agent & Visuals -->
+            <div class="w-full lg:w-1/2 flex flex-col gap-4 min-h-0">
+
+                <!-- Agent Hologram Chamber -->
+                <div id="agent-stage" class="glass-panel hud-corners rounded-3xl flex-1 relative overflow-hidden flex flex-col items-center justify-center border-2 border-emerald-500/25 shadow-[0_0_25px_rgba(16,185,129,0.12)]">
+                    <!-- Agent Nameplate -->
+                    <div class="absolute top-4 left-4 glass-panel px-4 py-2 rounded-lg text-sm font-semibold text-emerald-300 flex items-center gap-2 z-20">
+                        <i class="fas fa-robot"></i> Lina - AI Consultant
+                    </div>
+
+                    <!-- Hologram: Labubu avatar -->
+                    <div class="relative w-56 h-56 sm:w-72 sm:h-72 mt-6 flex items-end justify-center">
+                        <!-- Rotating projection rings -->
+                        <div class="holo-ring inset-[4%] opacity-70"></div>
+                        <div class="holo-ring reverse inset-[12%] opacity-60"></div>
+                        <!-- Projection beam base -->
+                        <div class="holo-base absolute bottom-[-6%] left-1/2 -translate-x-1/2 w-4/5 h-10 rounded-[100%] blur-md"></div>
+                        <!-- The avatar -->
+                        <img src="images/labubu.png" alt="Lina - AI Consultant" class="avatar-img relative z-10 h-[92%] float-slow object-contain">
+                    </div>
+
+                    <!-- Audio Visualizer (active when speaking) -->
+                    <div id="audio-visualizer" class="absolute bottom-8 flex gap-1 items-end h-8 opacity-0 transition-opacity duration-300 z-20">
+                        <div class="w-1.5 bg-emerald-400 rounded-t-sm h-1 transition-all duration-100"></div>
+                        <div class="w-1.5 bg-emerald-400 rounded-t-sm h-1 transition-all duration-100"></div>
+                        <div class="w-1.5 bg-emerald-400 rounded-t-sm h-1 transition-all duration-100"></div>
+                        <div class="w-1.5 bg-emerald-400 rounded-t-sm h-1 transition-all duration-100"></div>
+                        <div class="w-1.5 bg-emerald-400 rounded-t-sm h-1 transition-all duration-100"></div>
+                        <div class="w-1.5 bg-emerald-400 rounded-t-sm h-1 transition-all duration-100"></div>
+                        <div class="w-1.5 bg-emerald-400 rounded-t-sm h-1 transition-all duration-100"></div>
+                    </div>
+                </div>
+
+                <!-- Contextual Info Display -->
+                <div id="info-panel" class="glass-panel hud-corners rounded-2xl p-5 h-52 overflow-y-auto flex flex-col justify-center items-center text-center transition-all duration-500 relative">
+                    <div class="text-emerald-400/70 text-xs uppercase tracking-[0.3em] mb-2"><i class="fas fa-satellite-dish mr-1"></i> Interactive Display</div>
+                    <div id="info-content" class="w-full transition-opacity duration-300">
+                        <i class="fas fa-mountain-sun text-6xl text-emerald-400 mb-3 float-fast icon-pop"></i>
+                        <h3 class="font-tech text-xl font-bold text-white mb-1">Tan Vien Tech Valley</h3>
+                        <p class="text-sm text-slate-300">1,586 hectares dedicated to innovation, R&D, and high-tech manufacturing.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Chat Interface -->
+            <div class="w-full lg:w-1/2 glass-panel rounded-3xl flex flex-col overflow-hidden min-h-[400px]">
+
+                <!-- Chat Messages Area -->
+                <div id="chat-messages" class="flex-1 p-6 overflow-y-auto flex flex-col gap-4 scroll-smooth">
+                    <div class="text-center text-slate-400 text-sm py-4" id="transcript-placeholder">
+                        <i class="fas fa-info-circle mr-2"></i> Voice connection establishing...
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="p-6 border-t border-emerald-900/40 bg-slate-900/50 flex flex-col items-center justify-center gap-4">
+                    <div id="mic-status" class="text-sm font-semibold text-emerald-400 animate-pulse">Ready to connect</div>
+                    <button id="mic-toggle-btn" onclick="toggleMicrophone()" disabled class="w-20 h-20 rounded-full bg-slate-700 text-slate-400 border-2 border-slate-500 flex items-center justify-center text-3xl transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <p class="text-xs text-slate-400">Just speak — Lina is listening. Click the mic to mute.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { GoogleGenAI, Type } from 'https://esm.sh/@google/genai';
+
+        let ai = null;
+
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const consultingRoom = document.getElementById('consulting-room');
+        const chatMessages = document.getElementById('chat-messages');
+        const visualizer = document.getElementById('audio-visualizer');
+        const infoContent = document.getElementById('info-content');
+        const micToggleBtn = document.getElementById('mic-toggle-btn');
+        const micStatus = document.getElementById('mic-status');
+        const agentStage = document.getElementById('agent-stage');
+
+        let speechVisualizerInterval;
+        let chatHistory = [];
+        let isListening = false;
+        let callActive = false;
+        let micMuted = false;
+        let isProcessing = false;
+
+        // Spawn floating particles for the futuristic room ambience
+        (function spawnParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = 2 + Math.random() * 4;
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                p.style.left = `${Math.random() * 100}%`;
+                p.style.animationDuration = `${8 + Math.random() * 14}s`;
+                p.style.animationDelay = `${Math.random() * 14}s`;
+                if (Math.random() > 0.6) p.style.background = '#3b82f6';
+                container.appendChild(p);
+            }
+        })();
+
+        // Visual content data for the info panel based on keywords
+        const displayData = {
+            default: {
+                icon: '<i class="fas fa-mountain-sun text-6xl text-emerald-400 mb-3 float-fast icon-pop"></i>',
+                title: 'Tan Vien Tech Valley',
+                desc: '1,586 hectares dedicated to innovation, R&D, and high-tech manufacturing.'
+            },
+            utilities: {
+                icon: '<i class="fas fa-bolt text-6xl text-yellow-400 mb-3 float-fast icon-pop"></i> <i class="fas fa-tint text-5xl text-blue-400 mb-3 ml-3 float-slow icon-pop"></i>',
+                title: 'Robust Utilities',
+                desc: '110/35/22kV power substations. Clean water from Da River system (43,000m³/day).'
+            },
+            living: {
+                icon: '<i class="fas fa-city text-6xl text-emerald-400 mb-3 float-fast icon-pop"></i>',
+                title: 'Living Ecosystem',
+                desc: '75.5ha dedicated to housing. Smart urban areas like Tien Xuan under development.'
+            },
+            education: {
+                icon: '<i class="fas fa-graduation-cap text-6xl text-purple-400 mb-3 float-fast icon-pop"></i>',
+                title: 'Education Hub',
+                desc: 'National university networks and specialized training centers forming a science city.'
+            },
+            healthcare: {
+                icon: '<i class="fas fa-hospital-symbol text-6xl text-red-500 mb-3 float-fast icon-pop"></i>',
+                title: 'Healthcare Facilities',
+                desc: 'Integrated modern healthcare infrastructure planned to support experts and workers.'
+            },
+            fdi: {
+                icon: '<i class="fas fa-handshake text-6xl text-blue-400 mb-3 float-fast icon-pop"></i>',
+                title: 'FDI Incentives',
+                desc: 'Highest tax incentives in Vietnam. Optimized administrative procedures via "One-stop" mechanism.'
+            }
+        };
+
+        const updatePanelFunctionDeclaration = {
+            name: 'updateVisualPanel',
+            parameters: {
+                type: Type.OBJECT,
+                description: 'Update the visual information panel based on the topic being discussed.',
+                properties: {
+                    topic: {
+                        type: Type.STRING,
+                        description: 'The topic to display. Must be one of: utilities, living, education, healthcare, fdi, default.',
+                    },
+                },
+                required: ['topic'],
+            },
+        };
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = SpeechRecognition ? new SpeechRecognition() : null;
+
+        if (recognition) {
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            recognition.onresult = async (event) => {
+                const transcript = event.results[0][0].transcript;
+                displayLiveMessage('user', transcript);
+                await processAIResponse(transcript);
+            };
+
+            recognition.onerror = (event) => {
+                isListening = false;
+                if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+                    console.error("Speech recognition error", event.error);
+                    micMuted = true;
+                    micStatus.textContent = "Microphone access denied. Please allow it and click the mic.";
+                    micStatus.className = "text-sm font-semibold text-red-400";
+                }
+                // 'no-speech' / 'aborted' are normal in hands-free mode; onend will restart listening
+                updateMicBtnUI();
+            };
+
+            recognition.onend = () => {
+                isListening = false;
+                updateMicBtnUI();
+                // Hands-free loop: keep listening while the call is live and Lina is not speaking
+                if (callActive && !micMuted && !window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+                    setTimeout(startListening, 300);
+                }
+            };
+        } else {
+             micStatus.textContent = "Voice recognition not supported in this browser.";
+             micStatus.className = "text-sm font-semibold text-red-400";
+        }
+
+        function startListening() {
+            if (!recognition || !callActive || micMuted || isListening || isProcessing) return;
+            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) return;
+            try {
+                recognition.start();
+                isListening = true;
+                micStatus.textContent = "Listening... just speak";
+                micStatus.className = "text-sm font-semibold text-blue-400 animate-pulse";
+            } catch (e) {
+                // start() throws if already started — safe to ignore
+            }
+            updateMicBtnUI();
+        }
+
+        const API_KEY = "AQ.Ab8RN6I3gu-5_kNX5J-3Jxj_9y85fqyudGREQ6rCjWCxksPUOw";
+
+        window.startCall = async function() {
+            try {
+                ai = new GoogleGenAI({apiKey: API_KEY});
+            } catch (e) {
+                console.error("Failed to initialize AI:", e);
+                alert("Failed to connect to the AI service. Please try again later.");
+                return;
+            }
+
+            welcomeScreen.classList.remove('active-screen');
+            welcomeScreen.classList.add('hidden-screen');
+
+            setTimeout(() => {
+                consultingRoom.classList.remove('hidden-screen');
+                consultingRoom.classList.add('active-screen');
+
+                document.getElementById('transcript-placeholder').style.display = 'none';
+
+                if (recognition) {
+                    callActive = true;
+                    micMuted = false;
+                    micToggleBtn.disabled = false;
+                    micStatus.textContent = "Connected. Lina will listen automatically.";
+                    micStatus.className = "text-sm font-semibold text-emerald-400";
+                    updateMicBtnUI();
+
+                    // Initial greeting — when it ends, listening starts automatically
+                    const greeting = "Hello! Welcome to the Tan Vien Tech Valley Virtual Consulting Center. I am Lina. How can I help you explore investment opportunities today?";
+                    displayLiveMessage('agent', greeting);
+                    chatHistory.push({ role: 'model', parts: [{ text: greeting }] });
+                    speakText(greeting);
+                }
+            }, 500);
+        };
+
+        window.endCall = function() {
+            callActive = false;
+            micMuted = false;
+            window.speechSynthesis.cancel();
+            if (recognition) recognition.stop();
+            chatHistory = [];
+
+            consultingRoom.classList.remove('active-screen');
+            consultingRoom.classList.add('hidden-screen');
+
+            setTimeout(() => {
+                chatMessages.innerHTML = `
+                    <div class="text-center text-slate-400 text-sm py-4" id="transcript-placeholder">
+                        <i class="fas fa-info-circle mr-2"></i> Voice connection establishing...
+                    </div>`;
+                updateInfoPanel('default');
+                welcomeScreen.classList.remove('hidden-screen');
+                welcomeScreen.classList.add('active-screen');
+
+                micToggleBtn.disabled = true;
+                updateMicBtnUI();
+                micStatus.textContent = "Ready to connect";
+                stopAgentSpeaking();
+            }, 500);
+        };
+
+        window.toggleMicrophone = function() {
+            if (!recognition) return;
+
+            if (micMuted) {
+                // Unmute: resume hands-free listening
+                micMuted = false;
+                window.speechSynthesis.cancel(); // Stop AI speaking if interrupted
+                startListening();
+            } else {
+                // Mute: pause hands-free listening
+                micMuted = true;
+                recognition.stop();
+                isListening = false;
+                micStatus.textContent = "Microphone muted. Click to unmute.";
+                micStatus.className = "text-sm font-semibold text-slate-400";
+            }
+            updateMicBtnUI();
+        };
+
+        function updateMicBtnUI() {
+            if (micToggleBtn.disabled) {
+                micToggleBtn.className = "w-20 h-20 rounded-full bg-slate-700 text-slate-400 border-2 border-slate-500 flex items-center justify-center text-3xl transition-all shadow-lg cursor-not-allowed";
+                micToggleBtn.innerHTML = '<i class="fas fa-microphone-slash"></i>';
+            } else if (micMuted) {
+                micToggleBtn.className = "w-20 h-20 rounded-full bg-red-500/20 text-red-400 border-2 border-red-400 flex items-center justify-center text-3xl hover:bg-red-500/40 transition-all shadow-[0_0_18px_rgba(248,113,113,0.35)]";
+                micToggleBtn.innerHTML = '<i class="fas fa-microphone-slash"></i>';
+            } else if (isListening) {
+                micToggleBtn.className = "w-20 h-20 rounded-full bg-blue-600 text-white border-2 border-blue-400 flex items-center justify-center text-3xl transition-all shadow-[0_0_25px_rgba(59,130,246,0.6)] animate-pulse";
+                micToggleBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+            } else {
+                micToggleBtn.className = "w-20 h-20 rounded-full bg-emerald-500/20 text-emerald-400 border-2 border-emerald-400 flex items-center justify-center text-3xl hover:bg-emerald-500/40 transition-all shadow-[0_0_18px_rgba(16,185,129,0.35)]";
+                micToggleBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+            }
+        }
+
+        async function processAIResponse(userText) {
+            isProcessing = true;
+            chatHistory.push({ role: 'user', parts: [{ text: userText }] });
+
+            micStatus.textContent = "Lina is thinking...";
+            micStatus.className = "text-sm font-semibold text-emerald-400 animate-pulse";
+            micToggleBtn.disabled = true;
+            updateMicBtnUI();
+
+            const systemInstruction = "You are Lina, a 25-year-old female AI consultant for Tan Vien Tech Valley in Hanoi, Vietnam. You speak English. You are talking to foreign direct investment (FDI) companies looking to build factories here. Be highly professional, welcoming, enthusiastic, and concise. When discussing specific topics, ALWAYS call the 'updateVisualPanel' tool to show visual aids. Topics available: 'utilities' (electricity/water), 'living' (housing), 'education' (schools/universities), 'healthcare' (hospitals), 'fdi' (tax/investment benefits). DO NOT use markdown like asterisks in your response text.";
+
+            try {
+                const response = await ai.models.generateContent({
+                    model: 'gemini-flash-latest',
+                    contents: chatHistory,
+                    config: {
+                        systemInstruction: systemInstruction,
+                        tools: [{ functionDeclarations: [updatePanelFunctionDeclaration] }]
+                    }
+                });
+
+                let responseText = "";
+                let functionCalled = false;
+
+                if (response.functionCalls && response.functionCalls.length > 0) {
+                    for (const call of response.functionCalls) {
+                        if (call.name === 'updateVisualPanel') {
+                            updateInfoPanel(call.args.topic);
+                            functionCalled = true;
+                        }
+                    }
+                }
+
+                if (response.text) {
+                    responseText = response.text;
+                } else if (functionCalled) {
+                    // Fallback if model only outputs a function call without text
+                    responseText = "I've updated the display to show you more details about that topic.";
+                }
+
+                if (responseText) {
+                    displayLiveMessage('agent', responseText);
+                    chatHistory.push({ role: 'model', parts: [{ text: responseText }] });
+                    speakText(responseText);
+                }
+
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                // Remove the failed turn so history stays consistent for the next attempt
+                chatHistory.pop();
+                const apology = "I'm sorry, I'm having a connection issue right now. Could you please say that again?";
+                displayLiveMessage('agent', apology);
+                speakText(apology);
+            } finally {
+                isProcessing = false;
+                micToggleBtn.disabled = false;
+                updateMicBtnUI();
+                // If no speech was queued (e.g. API error), resume listening directly
+                if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+                    setTimeout(startListening, 600);
+                }
+            }
+        }
+
+        function displayLiveMessage(sender, text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `max-w-[85%] rounded-2xl p-4 ${sender === 'user' ? 'bg-blue-700 self-end rounded-tr-sm' : 'bg-slate-800/80 self-start rounded-tl-sm border border-emerald-500/20'}`;
+
+            if (sender === 'agent') {
+                msgDiv.innerHTML = `
+                    <div class="text-xs text-emerald-300 font-semibold mb-1 flex items-center gap-1">
+                        <i class="fas fa-robot"></i> Lina
+                    </div>
+                    <div class="text-slate-100 leading-relaxed text-sm md:text-base">${text}</div>
+                `;
+            } else {
+                msgDiv.innerHTML = `
+                    <div class="text-slate-50 leading-relaxed text-sm md:text-base">${text}</div>
+                `;
+            }
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function updateInfoPanel(key) {
+            const data = displayData[key] || displayData['default'];
+            infoContent.style.opacity = '0';
+            setTimeout(() => {
+                infoContent.innerHTML = `
+                    ${data.icon}
+                    <h3 class="font-tech text-xl font-bold text-white mb-1">${data.title}</h3>
+                    <p class="text-sm text-slate-300">${data.desc}</p>
+                `;
+                infoContent.style.opacity = '1';
+            }, 300);
+        }
+
+        function speakText(text) {
+            if (!window.speechSynthesis) return;
+
+            const cleanText = text.replace(/[*_#]/g, ''); // Clear markdown formatting for natural reading
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'en-GB';
+            utterance.rate = 1.05; // Slightly faster for an enthusiastic consultant feel
+            utterance.pitch = 1.15; // Slightly higher pitch for a youthful tone
+
+            // Prefer a young British female voice
+            const voices = speechSynthesis.getVoices();
+            const britishFemaleNames = ['Google UK English Female', 'Libby', 'Sonia', 'Maisie', 'Hazel', 'Susan', 'Kate', 'Serena'];
+            const preferredVoice =
+                voices.find(v => v.lang.startsWith('en-GB') && britishFemaleNames.some(n => v.name.includes(n))) ||
+                voices.find(v => v.lang.startsWith('en-GB') && v.name.toLowerCase().includes('female')) ||
+                voices.find(v => v.lang.startsWith('en-GB'));
+            if (preferredVoice) utterance.voice = preferredVoice;
+
+            utterance.onstart = () => {
+                startAudioVisualizer();
+                micStatus.textContent = "Lina is speaking...";
+                micStatus.className = "text-sm font-semibold text-emerald-400";
+            };
+
+            utterance.onend = () => {
+                stopAgentSpeaking();
+                // Hands-free: start listening as soon as Lina finishes speaking
+                startListening();
+            };
+
+            speechSynthesis.speak(utterance);
+        }
+
+        // Initialize voices on load to prevent delays in Chrome
+        if (window.speechSynthesis) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        function startAudioVisualizer() {
+            if (speechVisualizerInterval) return;
+            visualizer.classList.remove('opacity-0');
+            agentStage.classList.add('speaking');
+
+            const bars = visualizer.children;
+            speechVisualizerInterval = setInterval(() => {
+                for(let i=0; i<bars.length; i++) {
+                    const height = Math.max(20, Math.random() * 100);
+                    bars[i].style.height = `${height}%`;
+                }
+            }, 100);
+        }
+
+        function stopAgentSpeaking() {
+            visualizer.classList.add('opacity-0');
+            agentStage.classList.remove('speaking');
+            if (speechVisualizerInterval) {
+                clearInterval(speechVisualizerInterval);
+                speechVisualizerInterval = null;
+            }
+            const bars = visualizer.children;
+            for(let i=0; i<bars.length; i++) {
+                bars[i].style.height = '4px';
+            }
+        }
+    </script>
+</body>
+</html>
